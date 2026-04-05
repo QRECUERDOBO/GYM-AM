@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>GymCore — Sistema de Gestión</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════════════
+       SIDEBAR NAV
+  ══════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <span class="brand-icon">⬡</span>
+      <span class="brand-text">GYM<strong>CORE</strong></span>
+    </div>
+    <nav class="sidebar-nav">
+      <button class="nav-btn active" data-section="dashboard">
+        <span class="nav-icon">▣</span> Dashboard
+      </button>
+      <button class="nav-btn" data-section="registro">
+        <span class="nav-icon">✦</span> Nuevo Cliente
+      </button>
+      <button class="nav-btn" data-section="clientes">
+        <span class="nav-icon">◈</span> Clientes
+      </button>
+      <button class="nav-btn" data-section="verificacion">
+        <span class="nav-icon">◎</span> Verificar Ingreso
+      </button>
+      <button class="nav-btn" data-section="reportes">
+        <span class="nav-icon">▤</span> Reportes
+      </button>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="clock" id="clock">--:--:--</div>
+      <div class="date" id="dateDisplay">---</div>
+    </div>
+  </aside>
+
+  <!-- Mobile hamburger -->
+  <button class="hamburger" id="hamburger" aria-label="Menú">
+    <span></span><span></span><span></span>
+  </button>
+
+  <!-- ══════════════════════════════════════════════
+       MAIN CONTENT
+  ══════════════════════════════════════════════ -->
+  <main class="main-content">
+
+    <!-- ─── DASHBOARD ─── -->
+    <section class="section active" id="section-dashboard">
+      <div class="section-header">
+        <h1>Dashboard</h1>
+        <span class="section-sub">Resumen del sistema</span>
+      </div>
+
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-label">Total Clientes</div>
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-icon">◈</div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-label">Activos</div>
+          <div class="stat-value" id="stat-activos">0</div>
+          <div class="stat-icon">✓</div>
+        </div>
+        <div class="stat-card stat-yellow">
+          <div class="stat-label">Por Vencer</div>
+          <div class="stat-value" id="stat-porvencer">0</div>
+          <div class="stat-icon">⚠</div>
+        </div>
+        <div class="stat-card stat-red">
+          <div class="stat-label">Vencidos</div>
+          <div class="stat-value" id="stat-vencidos">0</div>
+          <div class="stat-icon">✕</div>
+        </div>
+        <div class="stat-card stat-gold wide">
+          <div class="stat-label">Ingresos Totales</div>
+          <div class="stat-value" id="stat-ingresos">Bs. 0</div>
+          <div class="stat-icon">$</div>
+        </div>
+      </div>
+
+      <div class="dashboard-bottom">
+        <div class="dash-panel">
+          <h3 class="panel-title">Clientes Recientes</h3>
+          <div id="recentClients" class="recent-list">
+            <p class="empty-msg">Sin clientes registrados</p>
+          </div>
+        </div>
+        <div class="dash-panel">
+          <h3 class="panel-title">Por Disciplina</h3>
+          <div id="discChart" class="disc-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── REGISTRO ─── -->
+    <section class="section" id="section-registro">
+      <div class="section-header">
+        <h1>Nuevo Cliente</h1>
+        <span class="section-sub">Registrar inscripción</span>
+      </div>
+
+      <div class="form-card">
+        <form id="registroForm" novalidate>
+          <input type="hidden" id="editId" />
+
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="nombre">Nombre Completo <span class="req">*</span></label>
+              <input type="text" id="nombre" placeholder="Ej. Juan Pérez López" autocomplete="off"/>
+              <span class="field-error" id="err-nombre"></span>
+            </div>
+            <div class="form-group">
+              <label for="ci">CI <span class="req">*</span></label>
+              <input type="text" id="ci" placeholder="Ej. 1234567" autocomplete="off"/>
+              <span class="field-error" id="err-ci"></span>
+            </div>
+            <div class="form-group">
+              <label for="telefono">Teléfono <span class="req">*</span></label>
+              <input type="text" id="telefono" placeholder="Ej. 70000000" autocomplete="off"/>
+              <span class="field-error" id="err-telefono"></span>
+            </div>
+            <div class="form-group">
+              <label>Disciplina(s) <span class="req">*</span></label>
+              <div class="checkbox-group">
+                <label class="chk-label">
+                  <input type="checkbox" name="disciplina" value="Zumba"/>
+                  <span class="chk-custom"></span> Zumba
+                </label>
+                <label class="chk-label">
+                  <input type="checkbox" name="disciplina" value="Máquinas"/>
+                  <span class="chk-custom"></span> Máquinas
+                </label>
+                <label class="chk-label">
+                  <input type="checkbox" name="disciplina" value="Calistenia"/>
+                  <span class="chk-custom"></span> Calistenia
+                </label>
+              </div>
+              <span class="field-error" id="err-disciplina"></span>
+            </div>
+            <div class="form-group">
+              <label for="plan">Plan <span class="req">*</span></label>
+              <select id="plan">
+                <option value="">— Seleccionar plan —</option>
+                <option value="diario">Diario</option>
+                <option value="1mes">1 Mes</option>
+                <option value="2meses">2 Meses</option>
+                <option value="3meses">3 Meses</option>
+                <option value="6meses">6 Meses</option>
+                <option value="12meses">12 Meses</option>
+              </select>
+              <span class="field-error" id="err-plan"></span>
+            </div>
+            <div class="form-group">
+              <label for="precio">Precio (Bs.) <span class="req">*</span></label>
+              <input type="number" id="precio" placeholder="Ej. 150" min="0" step="0.01"/>
+              <span class="field-error" id="err-precio"></span>
+            </div>
+            <div class="form-group">
+              <label for="fechaInicio">Fecha de Inicio <span class="req">*</span></label>
+              <input type="date" id="fechaInicio"/>
+              <span class="field-error" id="err-fechaInicio"></span>
+            </div>
+            <div class="form-group preview-group">
+              <label>Vista Previa</label>
+              <div class="plan-preview" id="planPreview">
+                <span class="preview-label">Fecha fin:</span>
+                <span id="previewFin">—</span><br/>
+                <span class="preview-label">Duración:</span>
+                <span id="previewDuracion">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" id="cancelEdit" style="display:none">Cancelar</button>
+            <button type="submit" class="btn-primary" id="submitBtn">
+              <span class="btn-icon">✦</span> Registrar Cliente
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- ─── CLIENTES ─── -->
+    <section class="section" id="section-clientes">
+      <div class="section-header">
+        <h1>Clientes</h1>
+        <span class="section-sub">Gestión y control de inscripciones</span>
+      </div>
+
+      <div class="filters-bar">
+        <div class="search-wrap">
+          <span class="search-icon">⌕</span>
+          <input type="text" id="searchInput" placeholder="Buscar por nombre o CI…"/>
+        </div>
+        <select id="filterDisc" class="filter-select">
+          <option value="">Todas las disciplinas</option>
+          <option value="Zumba">Zumba</option>
+          <option value="Máquinas">Máquinas</option>
+          <option value="Calistenia">Calistenia</option>
+        </select>
+        <select id="filterEstado" class="filter-select">
+          <option value="">Todos los estados</option>
+          <option value="Activo">Activo</option>
+          <option value="Por vencer">Por vencer</option>
+          <option value="Vencido">Vencido</option>
+        </select>
+        <button class="btn-ghost" id="clearFilters">Limpiar</button>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="clients-table" id="clientsTable">
+          <thead>
+            <tr>
+              <th>Nombre</th>
+              <th>CI</th>
+              <th>Disciplina</th>
+              <th>Plan</th>
+              <th>Precio</th>
+              <th>F. Inicio</th>
+              <th>F. Fin</th>
+              <th>Días</th>
+              <th>Estado</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="clientsBody">
+            <tr><td colspan="10" class="empty-row">Sin clientes registrados</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer" id="tableFooter"></div>
+    </section>
+
+    <!-- ─── VERIFICACIÓN ─── -->
+    <section class="section" id="section-verificacion">
+      <div class="section-header">
+        <h1>Verificar Ingreso</h1>
+        <span class="section-sub">Control de acceso por CI</span>
+      </div>
+
+      <div class="verify-container">
+        <div class="verify-input-wrap">
+          <input type="text" id="verifCI" placeholder="Ingrese CI del cliente…" autocomplete="off"/>
+          <button class="btn-primary" id="verifBtn">
+            <span class="btn-icon">◎</span> Verificar
+          </button>
+        </div>
+        <div id="verifResult" class="verif-result hidden"></div>
+      </div>
+    </section>
+
+    <!-- ─── REPORTES ─── -->
+    <section class="section" id="section-reportes">
+      <div class="section-header">
+        <h1>Reportes</h1>
+        <span class="section-sub">Exportación y análisis</span>
+      </div>
+
+      <div class="reports-grid">
+        <div class="report-card">
+          <div class="report-icon">▤</div>
+          <h3>Reporte Diario</h3>
+          <p>Clientes registrados hoy y pagos del día.</p>
+          <button class="btn-primary" id="exportDiario">
+            ↓ Descargar CSV Diario
+          </button>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">▦</div>
+          <h3>Reporte Mensual</h3>
+          <p>Todos los clientes del mes actual con totales.</p>
+          <button class="btn-primary" id="exportMensual">
+            ↓ Descargar CSV Mensual
+          </button>
+        </div>
+        <div class="report-card">
+          <div class="report-icon">▧</div>
+          <h3>Reporte Completo</h3>
+          <p>Exportar toda la base de datos de clientes.</p>
+          <button class="btn-primary" id="exportCompleto">
+            ↓ Descargar CSV Completo
+          </button>
+        </div>
+      </div>
+
+      <div class="report-summary" id="reportSummary"></div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════════════
+       MODALS
+  ══════════════════════════════════════════════ -->
+
+  <!-- Confirm Modal -->
+  <div class="modal-overlay" id="confirmModal">
+    <div class="modal">
+      <div class="modal-icon" id="confirmIcon">⚠</div>
+      <h3 class="modal-title" id="confirmTitle">¿Confirmar acción?</h3>
+      <p class="modal-msg" id="confirmMsg"></p>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="confirmCancel">Cancelar</button>
+        <button class="btn-danger" id="confirmOk">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Renovar Modal -->
+  <div class="modal-overlay" id="renewModal">
+    <div class="modal">
+      <div class="modal-icon">↻</div>
+      <h3 class="modal-title">Renovar Inscripción</h3>
+      <p class="modal-msg" id="renewClientName"></p>
+      <div class="form-group" style="margin-top:1rem">
+        <label for="renewPlan">Agregar período</label>
+        <select id="renewPlan">
+          <option value="diario">Diario</option>
+          <option value="1mes" selected>1 Mes</option>
+          <option value="2meses">2 Meses</option>
+          <option value="3meses">3 Meses</option>
+          <option value="6meses">6 Meses</option>
+          <option value="12meses">12 Meses</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="renewPrecio">Precio (Bs.)</label>
+        <input type="number" id="renewPrecio" value="0" min="0" step="0.01"/>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-secondary" id="renewCancel">Cancelar</button>
+        <button class="btn-primary" id="renewOk">Renovar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
